@@ -31,8 +31,8 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const token = localStorage.getItem("accessToken");
     if (!token) return;
 
-    // Connect to Socket.IO server on backend port 5000
-    const newSocket = io("http://localhost:5000", {
+    const socketUrl = import.meta.env.VITE_SOCKET_URL || "http://localhost:5000";
+    const newSocket = io(socketUrl, {
       transports: ["websocket"],
       auth: { token },
     });
